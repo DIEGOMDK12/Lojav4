@@ -136,62 +136,6 @@ export function DashboardMain({ vendorId, isAdmin, subscriptionExpiresAt }: Dash
         )}
       </div>
 
-      {/* Store Link - Seu Link de Vendas */}
-      {vendor && storeLink && (
-        <Card
-          style={{
-            background: "linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%)",
-            backdropFilter: "blur(12px)",
-            border: "1px solid rgba(59, 130, 246, 0.4)",
-          }}
-          className="shadow-lg"
-          data-testid="card-store-link"
-        >
-          <CardContent className="p-6">
-            <div className="flex flex-col gap-4">
-              <div>
-                <p className="text-sm text-gray-400 mb-3 font-semibold">Seu Link de Vendas</p>
-                <div className="flex items-center gap-2">
-                  <Input
-                    type="text"
-                    value={storeLink}
-                    readOnly
-                    className="flex-1 bg-black/40 border-gray-600 text-blue-300"
-                    data-testid="input-store-link"
-                  />
-                  <Button
-                    size="sm"
-                    onClick={handleCopyLink}
-                    style={{
-                      background: copiedLink 
-                        ? "linear-gradient(135deg, #10b981 0%, #059669 100%)" 
-                        : "linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%)",
-                      color: "#FFFFFF",
-                    }}
-                    className="flex-shrink-0 gap-2 whitespace-nowrap"
-                    data-testid="button-copy-store-link"
-                  >
-                    {copiedLink ? (
-                      <>
-                        <Check className="w-4 h-4" />
-                        Copiado!
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-4 h-4" />
-                        Copiar
-                      </>
-                    )}
-                  </Button>
-                </div>
-              </div>
-              <p className="text-xs text-gray-500">
-                Compartilhe este link com seus clientes para eles acessarem sua loja e comprarem seus produtos.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      )}
 
       {/* Subscription Status Card */}
       {daysRemaining !== null && (

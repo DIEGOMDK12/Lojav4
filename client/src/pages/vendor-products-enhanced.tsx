@@ -538,52 +538,82 @@ Chave123456"
           </CardContent>
         </Card>
       ) : (
-        <div className="grid grid-cols-2 gap-4">
-          {products.map((product) => (
-            <Card
-              key={product.id}
-              style={{
-                background: "rgba(30, 30, 30, 0.4)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
-              }}
-              data-testid={`card-product-${product.id}`}
-            >
-              <CardHeader className="pb-3">
-                <CardTitle className="text-white text-base">{product.name}</CardTitle>
-                <div className="flex items-center gap-2 mt-2">
-                  <p className="text-green-400 font-bold">R$ {parseFloat(product.currentPrice as any).toFixed(2)}</p>
-                  <p className="text-gray-500 text-sm line-through">R$ {parseFloat(product.originalPrice as any).toFixed(2)}</p>
+        <div className="grid grid-cols-2 gap-3">
+          {products.map((product) => {
+            const stockLines = product.stock?.split('\n').filter(line => line.trim()) || [];
+            const stockCount = stockLines.length;
+            
+            return (
+              <Card
+                key={product.id}
+                className="overflow-hidden"
+                style={{
+                  background: "rgba(30, 30, 30, 0.4)",
+                  backdropFilter: "blur(12px)",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                }}
+                data-testid={`card-product-${product.id}`}
+              >
+                {/* Product Image */}
+                {product.imageUrl && (
+                  <div className="aspect-square overflow-hidden">
+                    <img 
+                      src={product.imageUrl} 
+                      alt={product.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+                
+                <div className="p-3">
+                  {/* Name */}
+                  <h3 className="text-white text-sm font-semibold line-clamp-1 mb-1">{product.name}</h3>
+                  
+                  {/* Prices */}
+                  <div className="flex items-baseline gap-2 mb-2">
+                    <span className="text-green-400 font-bold text-sm">
+                      R$ {parseFloat(product.currentPrice as any).toFixed(2)}
+                    </span>
+                    <span className="text-gray-500 text-xs line-through">
+                      R$ {parseFloat(product.originalPrice as any).toFixed(2)}
+                    </span>
+                  </div>
+                  
+                  {/* Stock Badge */}
+                  <div className="mb-3">
+                    <span className={`text-xs px-2 py-0.5 rounded-full ${stockCount > 0 ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}`}>
+                      {stockCount > 0 ? `${stockCount} em estoque` : 'Sem estoque'}
+                    </span>
+                  </div>
+                  
+                  {/* Action Buttons */}
+                  <div className="flex gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="flex-1 text-xs h-8"
+                      onClick={() => handleEditProduct(product)}
+                      data-testid={`button-edit-product-${product.id}`}
+                    >
+                      <Edit2 className="w-3 h-3 mr-1" />
+                      Editar
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="flex-1 text-xs h-8 text-red-400 border-red-400/30 hover:bg-red-400/10"
+                      onClick={() => setShowDeleteConfirm(product.id)}
+                      disabled={deleteMutation.isPending}
+                      data-testid={`button-delete-product-${product.id}`}
+                    >
+                      <Trash2 className="w-3 h-3 mr-1" />
+                      Deletar
+                    </Button>
+                  </div>
                 </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-400 text-sm mb-4 line-clamp-2">{product.description || "Sem descrição"}</p>
-                <div className="flex gap-2">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="flex-1 text-xs"
-                    onClick={() => handleEditProduct(product)}
-                    data-testid={`button-edit-product-${product.id}`}
-                  >
-                    <Edit2 className="w-3 h-3 mr-1" />
-                    Editar
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="flex-1 text-xs text-red-400"
-                    onClick={() => setShowDeleteConfirm(product.id)}
-                    disabled={deleteMutation.isPending}
-                    data-testid={`button-delete-product-${product.id}`}
-                  >
-                    <Trash2 className="w-3 h-3 mr-1" />
-                    Deletar
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+              </Card>
+            );
+          })}
         </div>
       )}
     </div>
