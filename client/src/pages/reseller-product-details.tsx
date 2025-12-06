@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useRoute } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ShoppingCart, Zap, Shield, Headphones, Clock } from "lucide-react";
+import { ArrowLeft, ShoppingCart, Zap, Shield, Headphones, Clock, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CheckoutModal } from "@/components/checkout-modal";
 import { useStore } from "@/lib/store-context";
+import { useToast } from "@/hooks/use-toast";
 import { SiPix } from "react-icons/si";
 import type { Product, Reseller } from "@shared/schema";
 
@@ -13,8 +14,10 @@ export default function ResellerProductDetails() {
   const [, params] = useRoute("/loja/:slug/produto/:productId");
   const slug = params?.slug as string;
   const productId = params?.productId as string;
-  const { addToCart } = useStore();
+  const { addToCart, cartCount } = useStore();
+  const { toast } = useToast();
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [addedToCart, setAddedToCart] = useState(false);
 
   const { data: reseller, isLoading: resellerLoading } = useQuery<Reseller>({
     queryKey: ["/api/reseller", slug],
@@ -57,10 +60,12 @@ export default function ResellerProductDetails() {
     if (hasStock) {
       const productWithSeller = { ...product, resellerId: reseller.id };
       addToCart(productWithSeller);
-      // Open cart after adding
-      setTimeout(() => {
-        setIsCheckoutOpen(true);
-      }, 50);
+      setAddedToCart(true);
+      toast({
+        title: "Adicionado ao carrinho!",
+        description: product.name,
+      });
+      setTimeout(() => setAddedToCart(false), 2000);
     }
   };
 
@@ -100,10 +105,18 @@ export default function ResellerProductDetails() {
               size="icon"
               variant="ghost"
               onClick={() => setIsCheckoutOpen(true)}
-              className="text-white"
+              className="text-white relative"
               data-testid="button-cart-header"
             >
               <ShoppingCart className="w-5 h-5" />
+              {cartCount > 0 && (
+                <span 
+                  className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs flex items-center justify-center text-white"
+                  style={{ backgroundColor: themeColor }}
+                >
+                  {cartCount}
+                </span>
+              )}
             </Button>
           </div>
 
