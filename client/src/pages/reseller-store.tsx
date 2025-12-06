@@ -312,12 +312,6 @@ export default function ResellerStore() {
             </div>
           )}
 
-          {/* Footer */}
-          <div className="mt-10 pt-6 border-t border-white/5 text-center">
-            <p className="text-xs text-gray-500">
-              Loja powered by <span className="font-semibold text-gray-400">MidiaStore</span>
-            </p>
-          </div>
         </main>
       </div>
     </>
