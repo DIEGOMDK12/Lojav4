@@ -70,7 +70,10 @@ export default function ResellerStore() {
       resellerId: reseller?.id || product.resellerId
     };
     addToCart(productWithSeller);
-    setIsCheckoutOpen(true);
+    // Small delay to ensure cart state updates before modal opens
+    setTimeout(() => {
+      setIsCheckoutOpen(true);
+    }, 50);
   };
 
   const themeColor = reseller?.themeColor || "#3B82F6";
