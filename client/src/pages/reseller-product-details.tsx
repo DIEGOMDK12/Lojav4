@@ -57,6 +57,10 @@ export default function ResellerProductDetails() {
     if (hasStock) {
       const productWithSeller = { ...product, resellerId: reseller.id };
       addToCart(productWithSeller);
+      // Open cart after adding
+      setTimeout(() => {
+        setIsCheckoutOpen(true);
+      }, 50);
     }
   };
 
@@ -64,7 +68,9 @@ export default function ResellerProductDetails() {
     if (hasStock) {
       const productWithSeller = { ...product, resellerId: reseller.id };
       addToCart(productWithSeller);
-      setIsCheckoutOpen(true);
+      setTimeout(() => {
+        setIsCheckoutOpen(true);
+      }, 50);
     }
   };
 
@@ -79,15 +85,27 @@ export default function ResellerProductDetails() {
 
       <div className="min-h-screen pb-32 md:pb-8" style={{ backgroundColor: "#121212" }}>
         <div className="max-w-4xl mx-auto px-4 py-6">
-          <Button
-            variant="ghost"
-            onClick={() => window.location.href = `/loja/${slug}`}
-            className="text-white mb-6"
-            data-testid="button-back"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Voltar para {reseller.storeName}
-          </Button>
+          {/* Header with back button and cart */}
+          <div className="flex items-center justify-between mb-6">
+            <Button
+              variant="ghost"
+              onClick={() => window.location.href = `/loja/${slug}`}
+              className="text-white"
+              data-testid="button-back"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Voltar para {reseller.storeName}
+            </Button>
+            <Button
+              size="icon"
+              variant="ghost"
+              onClick={() => setIsCheckoutOpen(true)}
+              className="text-white"
+              data-testid="button-cart-header"
+            >
+              <ShoppingCart className="w-5 h-5" />
+            </Button>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Imagem do Produto */}
